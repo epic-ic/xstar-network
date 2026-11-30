@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "prebuild": "node scripts/check-references.ts",
+    "prebuild": "node scripts/bin/check-references.ts",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",

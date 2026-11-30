@@ -1,6 +1,6 @@
 /// <reference types="node" />
 import { spawnSync } from 'node:child_process';
-import { checkReferences } from './references.ts';
+import { checkReferences } from '../references.ts';
 
 const ASTRO = 'node_modules/astro/bin/astro.mjs';
 

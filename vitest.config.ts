@@ -8,7 +8,7 @@ export default getViteConfig({
       provider: 'v8',
       reporter: ['text'],
       include: ['src/**/*.ts', 'scripts/**/*.ts'],
-      exclude: ['src/content.config.ts', 'scripts/check-references.ts'],
+      exclude: ['**/*.config.ts', 'scripts/bin/**'],
       thresholds: { 100: true },
     },
   },
