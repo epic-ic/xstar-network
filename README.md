@@ -4,7 +4,7 @@ The website of xSTAR, a Wellcome-funded study of arboviruses across Africa, led 
 
 ## Running it
 
-You need Node 24.22.1 (the version in `.nvmrc`).
+You need Node, the version in `.nvmrc`.
 
 ```sh
 npm install
