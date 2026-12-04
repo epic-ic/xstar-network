@@ -1,0 +1,16 @@
+---
+import { translator, type Language } from '../i18n/ui.ts';
+
+interface Props {
+  language: Language;
+  shownIn: Language;
+}
+
+const { language, shownIn } = Astro.props;
+const key = `fallback.${shownIn}` as const;
+---
+
+<p role="note">
+	<span lang={language}>{translator(language)(key)}</span>
+	<span lang={shownIn}>{translator(shownIn)(key)}</span>
+</p>

@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import ContentPage from '../../components/ContentPage.astro';
+import { pathsFor } from '../../i18n/fallback.ts';
+
+export async function getStaticPaths() {
+  return pathsFor(await getCollection('pages'), 'fr');
+}
+
+const { slug } = Astro.params;
+const { entry, shownIn } = Astro.props;
+---
+
+<ContentPage entry={entry} language="fr" shownIn={shownIn} path={slug} />

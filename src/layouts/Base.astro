@@ -30,6 +30,9 @@ const base = import.meta.env.BASE_URL;
 	<body>
 		<header>
 			<a href={getRelativeLocaleUrl(language)}>{t('site.name')}</a>
+			<nav aria-label={t('nav.label')}>
+				<a href={getRelativeLocaleUrl(language, 'about')}>{t('nav.about')}</a>
+			</nav>
 			<nav aria-label={t('languages.label')}>
 				<ul>
 					{LANGUAGES.map((other) => (
