@@ -1,0 +1,24 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import FallbackNote from './FallbackNote.astro';
+import type { Language } from '../i18n/ui.ts';
+
+interface Props {
+  entry: CollectionEntry<'pages'>;
+  language: Language;
+  shownIn: Language;
+  path: string;
+}
+
+const { entry, language, shownIn, path } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<Base language={language} title={entry.data.title} description={entry.data.description} path={path}>
+	{shownIn !== language && <FallbackNote language={language} shownIn={shownIn} />}
+	<article lang={shownIn}>
+		<h1>{entry.data.title}</h1>
+		<Content />
+	</article>
+</Base>
