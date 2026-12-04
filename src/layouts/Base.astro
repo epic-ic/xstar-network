@@ -1,0 +1,66 @@
+---
+import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from 'astro:i18n';
+import { LANGUAGE_NAMES, LANGUAGES, translator, type Language } from '../i18n/ui.ts';
+
+interface Props {
+  language: Language;
+  title: string;
+  description?: string;
+  path?: string;
+}
+
+const { language, title, description, path = '' } = Astro.props;
+const t = translator(language);
+const base = import.meta.env.BASE_URL;
+---
+
+<html lang={language}>
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+		<link rel="icon" href={`${base}/favicon.ico`} />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>{title}</title>
+		{description && <meta name="description" content={description} />}
+		{LANGUAGES.map((other) => (
+			<link rel="alternate" hreflang={other} href={getAbsoluteLocaleUrl(other, path)} />
+		))}
+	</head>
+	<body>
+		<header>
+			<a href={getRelativeLocaleUrl(language)}>{t('site.name')}</a>
+			<nav aria-label={t('languages.label')}>
+				<ul>
+					{LANGUAGES.map((other) => (
+						<li>
+							<a
+								href={getRelativeLocaleUrl(other, path)}
+								hreflang={other}
+								lang={other}
+								aria-current={other === language ? 'page' : undefined}
+							>
+								{LANGUAGE_NAMES[other]}
+							</a>
+						</li>
+					))}
+				</ul>
+			</nav>
+		</header>
+		<main>
+			<slot />
+		</main>
+	</body>
+</html>
+
+<style>
+	header {
+		--target-size: 1.5rem;
+	}
+
+	header a {
+		display: inline-block;
+		min-block-size: var(--target-size);
+		min-inline-size: var(--target-size);
+	}
+</style>

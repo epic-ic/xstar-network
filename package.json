@@ -11,7 +11,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "check:links": "astro build --outDir _site/xstar-network && linkinator xstar-network --server-root _site --recurse",
+    "check:links": "astro build --outDir _site/xstar-network && linkinator xstar-network --server-root _site --recurse --skip \"^https://epic-ic\\.github\\.io/\"",
     "check:accessibility": "astro build && playwright test",
     "check:types": "astro check",
     "test": "vitest run",

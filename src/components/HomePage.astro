@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { translator, type Language } from '../i18n/ui.ts';
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const t = translator(language);
+---
+
+<Base language={language} title={t('site.name')}>
+	<h1>{t('site.name')}</h1>
+	<p>{t('home.building')} <a href="https://www.xstar-network.org">www.xstar-network.org</a></p>
+</Base>
