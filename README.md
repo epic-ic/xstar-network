@@ -42,3 +42,9 @@ Content lives in `src/content/`, and `src/content.config.ts` sets the rules each
 | Pages | `pages/<language>/` | A Markdown file per page, such as About |
 
 A build fails if an item breaks its collection's rules or names a partner that doesn't exist. It also fails if two partners have the same name or order, or two people in the same language do.
+
+## Languages
+
+the site is in English at `/` and in French at `/fr/`. A page or post goes in its language's folder, `en/` or `fr/`. and a translation has the same file name in the other folder. When something exists in only one language, the other language shows it anyway, with a short note in both languages saying so.
+
+The site's own words, like the menu and that note, are in `src/i18n/ui.ts`, with English and French side by side. A string missing in French fails `npm run check:types`.
