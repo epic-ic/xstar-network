@@ -31,5 +31,8 @@
     "playwright-core": "1.65.0",
     "typescript": "6.0.3",
     "vitest": "5.1.1"
+  },
+  "overrides": {
+    "glob": "14.0.7"
   }
 }
