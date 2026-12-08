@@ -45,6 +45,6 @@ A build fails if an item breaks its collection's rules or names a partner that d
 
 ## Languages
 
-the site is in English at `/` and in French at `/fr/`. A page or post goes in its language's folder, `en/` or `fr/`. and a translation has the same file name in the other folder. When something exists in only one language, the other language shows it anyway, with a short note in both languages saying so.
+The site is in English at `/` and in French at `/fr/`. A page or post goes in its language's folder, `en/` or `fr/`, and a translation has the same file name in the other folder. When something exists in only one language, the other language shows it anyway, with a short note in both languages saying so.
 
 The site's own words, like the menu and that note, are in `src/i18n/ui.ts`, with English and French side by side. A string missing in French fails `npm run check:types`.
