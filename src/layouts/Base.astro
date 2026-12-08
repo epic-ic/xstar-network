@@ -23,8 +23,8 @@ const base = import.meta.env.BASE_URL;
 		<meta name="generator" content={Astro.generator} />
 		<title>{title}</title>
 		{description && <meta name="description" content={description} />}
-		{LANGUAGES.map((other) => (
-			<link rel="alternate" hreflang={other} href={getAbsoluteLocaleUrl(other, path)} />
+		{LANGUAGES.map((siteLanguage) => (
+			<link rel="alternate" hreflang={siteLanguage} href={getAbsoluteLocaleUrl(siteLanguage, path)} />
 		))}
 	</head>
 	<body>
@@ -35,15 +35,15 @@ const base = import.meta.env.BASE_URL;
 			</nav>
 			<nav aria-label={t('languages.label')}>
 				<ul>
-					{LANGUAGES.map((other) => (
+					{LANGUAGES.map((siteLanguage) => (
 						<li>
 							<a
-								href={getRelativeLocaleUrl(other, path)}
-								hreflang={other}
-								lang={other}
-								aria-current={other === language ? 'page' : undefined}
+								href={getRelativeLocaleUrl(siteLanguage, path)}
+								hreflang={siteLanguage}
+								lang={siteLanguage}
+								aria-current={siteLanguage === language ? 'page' : undefined}
 							>
-								{LANGUAGE_NAMES[other]}
+								{LANGUAGE_NAMES[siteLanguage]}
 							</a>
 						</li>
 					))}
