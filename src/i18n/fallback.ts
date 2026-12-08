@@ -1,10 +1,10 @@
 import { isLanguage, type Language } from './ui.ts';
 
-export const languageOf = (id: string) => {
-  const [folder, ...rest] = id.split('/');
+export const languageOf = (entryId: string) => {
+  const [folder, ...rest] = entryId.split('/');
   const slug = rest.join('/');
   if (!isLanguage(folder) || slug === '') {
-    throw new Error(`"${id}" should be inside a language folder, like en/ or fr/.`);
+    throw new Error(`"${entryId}" should be inside a language folder, like en/ or fr/.`);
   }
   return { language: folder, slug };
 };
