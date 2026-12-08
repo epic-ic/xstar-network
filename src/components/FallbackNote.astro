@@ -10,7 +10,7 @@ const { language, shownIn } = Astro.props;
 const key = `fallback.${shownIn}` as const;
 ---
 
-<p role="note">
-	<span lang={language}>{translator(language)(key)}</span>
-	<span lang={shownIn}>{translator(shownIn)(key)}</span>
-</p>
+<div role="note">
+	<p lang={language}>{translator(language)(key)}</p>
+	<p lang={shownIn}>{translator(shownIn)(key)}</p>
+</div>
