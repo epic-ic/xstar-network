@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { isLanguage, LANGUAGES, translator } from './ui.ts';
+import { partsOf } from './template.ts';
+import { isLanguage, LANGUAGES, STRINGS, translator, type Key } from './ui.ts';
+
+const placeholdersIn = (template: string) =>
+  partsOf(template).filter((part) => part.isPlaceholder).map((part) => part.text).sort();
 
 describe('translator', () => {
   it('gives the string in the language asked for', () => {
@@ -12,6 +16,16 @@ describe('translator', () => {
     const french = translator('fr');
     expect(french('fallback.en')).not.toBe(english('fallback.en'));
     expect(french('site.name')).toBe(english('site.name'));
+  });
+
+    it('fills in the placeholders', () => {
+    expect(translator('en')('home.building', { site: 'example.org' })).toContain('the current site is at example.org.');
+  });
+});
+
+describe('STRINGS', () => {
+  it.each(Object.keys(STRINGS.en) as Key[])('has the same placeholders in English and French for %s', (key) => {
+    expect(placeholdersIn(STRINGS.fr[key])).toEqual(placeholdersIn(STRINGS.en[key]));
   });
 });
 
