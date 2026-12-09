@@ -9,8 +9,9 @@ export const LANGUAGE_NAMES: Record<Language, string> = {
   fr: 'Français',
 };
 
-// This is the wording for the site, like for its menu and the notes. While pages and posts are in src/content
+// This is the wording for the site, like for its menu and the notes. Pages and posts are in src/content.
 // The keys are set with English, and then other languages need to have the same ones or else check:types would fail.
+// {site} is a placeholder. Use <Translated> to put a link there, or t('key', { name: 'text' }) for plain text.
 const en = {
   'site.name': 'xSTAR',
   'nav.label': 'Main',

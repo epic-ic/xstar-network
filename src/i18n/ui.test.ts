@@ -18,7 +18,7 @@ describe('translator', () => {
     expect(french('site.name')).toBe(english('site.name'));
   });
 
-    it('fills in the placeholders', () => {
+  it('fills in the placeholders', () => {
     expect(translator('en')('home.building', { site: 'example.org' })).toContain('the current site is at example.org.');
   });
 });
