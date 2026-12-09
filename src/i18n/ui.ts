@@ -17,8 +17,7 @@ const en = {
   'nav.about': 'About',
   'languages.label': 'Language',
   'home.building': 'The new xSTAR website is being built here. Until it is ready, the current site is at {site}.',
-  'fallback.en': 'This page is not available in French yet, so it is shown in English.',
-  'fallback.fr': 'This page is not available in English yet, so it is shown in French.',
+  'fallback.note': 'This page has not been translated yet, so it is shown in {language}.',
 };
 
 export type Key = keyof typeof en;
@@ -29,8 +28,7 @@ const fr: Record<Key, string> = {
   'nav.about': 'À propos',
   'languages.label': 'Langue',
   'home.building': 'Le nouveau site de xSTAR est en cours de construction ici. En attendant, le site actuel se trouve à l\'adresse {site}.',
-  'fallback.en': 'Cette page n\'est pas encore disponible en français, elle est donc affichée en anglais.',
-  'fallback.fr': 'Cette page n\'est pas encore disponible en anglais, elle est donc affichée en français.',
+  'fallback.note': 'Cette page n\'a pas encore été traduite, elle est donc affichée en {language}.',
 };
 
 export const STRINGS: Record<Language, Record<Key, string>> = { en, fr };

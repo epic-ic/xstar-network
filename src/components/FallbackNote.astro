@@ -7,10 +7,14 @@ interface Props {
 }
 
 const { language, shownIn } = Astro.props;
-const key = `fallback.${shownIn}` as const;
+
+const noteIn = (reader: Language) => {
+  const names = new Intl.DisplayNames(reader, { type: 'language' });
+  return translator(reader)('fallback.note', { language: names.of(shownIn) ?? shownIn });
+};
 ---
 
 <div role="note">
-	<p lang={language}>{translator(language)(key)}</p>
-	<p lang={shownIn}>{translator(shownIn)(key)}</p>
+	<p lang={language}>{noteIn(language)}</p>
+	<p lang={shownIn}>{noteIn(shownIn)}</p>
 </div>

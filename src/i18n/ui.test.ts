@@ -14,7 +14,7 @@ describe('translator', () => {
   it('has a different French string for everything that is not a name', () => {
     const english = translator('en');
     const french = translator('fr');
-    expect(french('fallback.en')).not.toBe(english('fallback.en'));
+    expect(french('languages.label')).not.toBe(english('languages.label'));
     expect(french('site.name')).toBe(english('site.name'));
   });
 
