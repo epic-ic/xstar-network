@@ -1,0 +1,16 @@
+---
+import { partsOf } from '../i18n/template.ts';
+import { STRINGS, type Key, type Language } from '../i18n/ui.ts';
+
+interface Props {
+  language: Language;
+  string: Key;
+}
+
+const { language, string } = Astro.props;
+const parts = partsOf(STRINGS[language][string]);
+const missing = parts.find(({ text, isPlaceholder }) => isPlaceholder && !Astro.slots.has(text));
+if (missing) throw new Error(`"${string}" needs a slot called "${missing.text}".`);
+---
+
+{parts.map(({ text, isPlaceholder }) => (isPlaceholder ? <Fragment set:html={Astro.slots.render(text)} /> : text))}

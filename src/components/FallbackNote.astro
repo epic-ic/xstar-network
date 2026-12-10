@@ -1,0 +1,20 @@
+---
+import { translator, type Language } from '../i18n/ui.ts';
+
+interface Props {
+  language: Language;
+  shownIn: Language;
+}
+
+const { language, shownIn } = Astro.props;
+
+const noteIn = (reader: Language) => {
+  const names = new Intl.DisplayNames(reader, { type: 'language' });
+  return translator(reader)('fallback.note', { language: names.of(shownIn) ?? shownIn });
+};
+---
+
+<div role="note">
+	<p lang={language}>{noteIn(language)}</p>
+	<p lang={shownIn}>{noteIn(shownIn)}</p>
+</div>

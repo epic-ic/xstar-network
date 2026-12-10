@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import Translated from './Translated.astro';
+import { translator, type Language } from '../i18n/ui.ts';
+
+interface Props {
+  language: Language;
+}
+
+const { language } = Astro.props;
+const t = translator(language);
+---
+
+<Base language={language} title={t('site.name')}>
+	<h1>{t('site.name')}</h1>
+	<p>
+		<Translated language={language} string="home.building">
+			<a slot="site" href="https://www.xstar-network.org">www.xstar-network.org</a>
+		</Translated>
+	</p>
+</Base>
